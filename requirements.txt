@@ -1,0 +1,12 @@
+requests
+pandas
+numpy
+pyarrow
+pyyaml
+python-dotenv
+pydantic
+lightgbm
+scikit-learn
+pytest
+streamlit
+plotly

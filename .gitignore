@@ -1,0 +1,43 @@
+# Secrets, internal rules & environments (STRICTLY BLOCKED)
+.env
+.env.*
+!.env.example
+Rules.md
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Raw ingestion artifacts (block raw downloads; keep station metadata only)
+data/raw/*
+data/raw/sensors/
+data/raw/hanoi_weather_utc.parquet
+data/raw/hanoi_cams_utc.parquet
+data/raw/open_meteo_sample.parquet
+!data/raw/.gitkeep
+!data/raw/hanoi_stations_audit.parquet
+
+# Silver layer (block raw silver & temp audits; keep diagnosed silver + fault summary)
+data/silver/*
+data/silver/hanoi_hourly_silver.parquet
+!data/silver/.gitkeep
+!data/silver/fault_audit_summary.csv
+!data/silver/hanoi_diagnosed_silver.parquet
+
+# Gold layer (all artifacts < 10 MB; tracked for offline-first dashboard startup)
+data/gold/*
+!data/gold/.gitkeep
+!data/gold/*
+
+# Trained models (all artifacts < 3 MB; tracked for zero-setup inference)
+models/*
+!models/.gitkeep
+!models/track_a_dragon_calibrator.joblib
+!models/track_b_spatial_estimator.joblib

@@ -1,0 +1,322 @@
+project:
+  name: "Hanoi AI Air Quality System"
+  target_parameter: "pm25"
+
+region:
+  name: "Hanoi"
+  center_lat: 21.0285
+  center_lon: 105.8542
+  radius_meters: 25000
+  timezone: "Asia/Bangkok"
+
+apis:
+  openaq_base_url: "https://api.openaq.org/v3"
+  open_meteo_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  open_meteo_air_quality_url: "https://air-quality-api.open-meteo.com/v1/air-quality"
+  request_timeout_seconds: 30
+  openaq_page_limit: 100
+  openaq_hours_page_limit: 1000
+  openaq_page_delay_seconds: 0.2
+  openaq_max_retries: 6
+  openaq_backoff_base_seconds: 2.0
+  open_meteo_full_start_date: "2024-02-01"
+  open_meteo_full_end_date: "2026-11-29"
+  open_meteo_chunk_days: 180
+  open_meteo_hourly_variables:
+    - "temperature_2m"
+    - "relative_humidity_2m"
+    - "dew_point_2m"
+    - "surface_pressure"
+    - "precipitation"
+    - "wind_speed_10m"
+    - "wind_direction_10m"
+  open_meteo_cams_variables:
+    - "pm2_5"
+    - "pm10"
+    - "dust"
+    - "aerosol_optical_depth"
+
+cohorts:
+  cohort_active_2025_2026:
+    start_date: "2025-07-01"
+    end_date: "2026-11-29"
+    sensor_ids:
+      - 7772032
+      - 7772087
+      - 13502150
+      - 13502151
+      - 13502154
+      - 14581375
+  cohort_dense_2024_2025:
+    start_date: "2024-02-01"
+    end_date: "2025-04-15"
+    sensor_ids:
+      - 21632
+      - 7772032
+      - 7772087
+      - 7772012
+      - 7772040
+      - 7772059
+      - 7772016
+      - 7772076
+      - 7772046
+      - 7772104
+      - 7772073
+      - 7772023
+      - 7771996
+
+quality_control:
+  high_humidity_threshold: 85.0
+  min_valid_pm25: 0.0
+  max_valid_pm25: 1000.0
+  max_interpolate_hours: 3
+
+fault_diagnosis:
+  flatline_min_hours: 6
+  flatline_eps: 1.0e-6
+  spike_jump_ugm3: 120.0
+  spike_abs_high_ugm3: 350.0
+  spike_ratio_to_neighbor: 2.5
+  drift_window_hours: 336
+  drift_min_valid_hours: 120
+  drift_rel_bias_threshold: 0.45
+  drift_abs_bias_ugm3: 15.0
+  drift_min_ref_ugm3: 5.0
+  neighbor_radius_km: 20.0
+  health_score_weights:
+    hard_fault_penalty_weight: 2.0
+    drift_penalty_weight: 0.35
+
+features:
+  hygroscopic_min_denominator: 0.05
+  idw_distance_offset_km: 0.5
+  idw_power: 2.0
+  lag_hours: [1, 3, 6, 24]
+  rolling_windows_hours: [6, 24]
+
+calibration:
+  target_sensor_id: 14581375
+  target_cohort: "cohort_active_2025_2026"
+  quantiles: [0.10, 0.50, 0.90]
+  conformal_alpha: 0.20
+  train_ratio: 0.60
+  cal_ratio: 0.20
+  test_ratio: 0.20
+  walk_forward_n_folds: 4
+  loso_cal_ratio: 0.20
+  ridge_alpha: 1.0
+  benchmark_batch_size: 4800
+  retrain_monitor:
+    window_days: 14
+    min_coverage: 0.65
+    max_coverage: 0.95
+  lgbm_params:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+  track_b_lgbm_params:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 4
+    num_leaves: 15
+    min_child_samples: 80
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 5.0
+    random_state: 42
+    n_jobs: -1
+    verbose: -1
+  track_a_features:
+    - "pm25_raw"
+    - "temperature_2m"
+    - "relative_humidity_2m"
+    - "dew_point_2m"
+    - "dew_point_depression"
+    - "is_high_humidity"
+    - "hygroscopic_factor"
+    - "pm25_x_rh"
+    - "pm25_x_hygro"
+    - "surface_pressure"
+    - "precipitation"
+    - "wind_u"
+    - "wind_v"
+    - "rh_delta_1h"
+    - "rh_delta_3h"
+    - "temp_delta_3h"
+    - "hour_sin"
+    - "hour_cos"
+    - "doy_sin"
+    - "doy_cos"
+    - "is_weekend"
+    - "pm25_lag_1h"
+    - "pm25_lag_3h"
+    - "pm25_lag_6h"
+    - "pm25_lag_24h"
+    - "pm25_roll_mean_6h"
+    - "pm25_roll_std_6h"
+    - "pm25_roll_mean_24h"
+    - "cams_pm2_5"
+    - "cams_pm10"
+    - "cams_dust"
+    - "cams_aerosol_optical_depth"
+    - "cams_pm_ratio"
+    - "pm25_minus_cams"
+  track_b_features:
+    - "dist_to_center_km"
+    - "ref_idw_pm25"
+    - "ref_nearest_pm25"
+    - "ref_nearest_dist_km"
+    - "active_ref_neighbors_count"
+    - "ref_neighbors_std"
+    - "cams_minus_idw"
+    - "ref_nearest_minus_idw"
+    - "cams_pm2_5"
+    - "cams_pm10"
+    - "cams_dust"
+    - "cams_aerosol_optical_depth"
+    - "cams_pm_ratio"
+    - "temperature_2m"
+    - "relative_humidity_2m"
+    - "dew_point_2m"
+    - "dew_point_depression"
+    - "is_high_humidity"
+    - "hygroscopic_factor"
+    - "surface_pressure"
+    - "precipitation"
+    - "wind_u"
+    - "wind_v"
+    - "rh_delta_1h"
+    - "rh_delta_3h"
+    - "temp_delta_3h"
+    - "hour_sin"
+    - "hour_cos"
+    - "doy_sin"
+    - "doy_cos"
+    - "is_weekend"
+
+decision_engine:
+  degraded_safety_multiplier: 1.25
+  degraded_min_extra_margin_ugm3: 2.0
+  placement:
+    uncertainty_weight: 0.6
+    population_weight: 0.4
+    min_spacing_km: 3.0
+    top_k: 5
+    lookback_days: 30
+    active_reference_sensor_ids:
+      - 7772032
+      - 7772087
+      - 13502151
+      - 13502154
+    district_candidates:
+      - name: "Hoàn Kiếm"
+        lat: 21.0285
+        lon: 105.8520
+        population_density_score: 0.95
+      - name: "Ba Đình"
+        lat: 21.0341
+        lon: 105.8195
+        population_density_score: 0.90
+      - name: "Đống Đa"
+        lat: 21.0160
+        lon: 105.8270
+        population_density_score: 1.00
+      - name: "Hai Bà Trưng"
+        lat: 21.0065
+        lon: 105.8555
+        population_density_score: 0.95
+      - name: "Cầu Giấy"
+        lat: 21.0330
+        lon: 105.7945
+        population_density_score: 0.92
+      - name: "Thanh Xuân"
+        lat: 20.9955
+        lon: 105.8095
+        population_density_score: 0.93
+      - name: "Hoàng Mai"
+        lat: 20.9745
+        lon: 105.8525
+        population_density_score: 0.85
+      - name: "Tây Hồ"
+        lat: 21.0730
+        lon: 105.8140
+        population_density_score: 0.72
+      - name: "Long Biên"
+        lat: 21.0455
+        lon: 105.8935
+        population_density_score: 0.78
+      - name: "Hà Đông"
+        lat: 20.9715
+        lon: 105.7760
+        population_density_score: 0.82
+      - name: "Nam Từ Liêm"
+        lat: 21.0155
+        lon: 105.7580
+        population_density_score: 0.80
+      - name: "Bắc Từ Liêm"
+        lat: 21.0695
+        lon: 105.7555
+        population_density_score: 0.70
+      - name: "Gia Lâm"
+        lat: 21.0185
+        lon: 105.9395
+        population_density_score: 0.55
+      - name: "Đông Anh"
+        lat: 21.1375
+        lon: 105.8475
+        population_density_score: 0.50
+      - name: "Thanh Trì"
+        lat: 20.9385
+        lon: 105.8475
+        population_density_score: 0.62
+      - name: "Hoài Đức"
+        lat: 21.0685
+        lon: 105.7060
+        population_density_score: 0.52
+  duty_cycling:
+    high_rh_threshold: 85.0
+    low_dew_depression_c: 2.0
+    low_volatility_std_3h: 8.0
+    high_pm25_safety_override: 75.0
+    reduced_duty_ratio: 0.35
+    baseline_laser_lifespan_months: 18.0
+  roi:
+    horizon_years: 3
+    reference_station_capex_usd: 150000
+    reference_station_opex_annual_usd: 15000
+    low_cost_sensor_capex_usd: 400
+    low_cost_sensor_opex_annual_usd: 120
+    ai_platform_annual_cost_usd: 6000
+
+paths:
+  raw_dir: "data/raw"
+  raw_sensors_dir: "data/raw/sensors"
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+  models_dir: "models"
+  stations_audit_parquet: "data/raw/hanoi_stations_audit.parquet"
+  stations_audit_csv: "data/raw/hanoi_stations_audit.csv"
+  overlap_audit_csv: "data/raw/hanoi_overlap_audit.csv"
+  open_meteo_sample_parquet: "data/raw/open_meteo_sample.parquet"
+  weather_utc_parquet: "data/raw/hanoi_weather_utc.parquet"
+  cams_utc_parquet: "data/raw/hanoi_cams_utc.parquet"
+  silver_hourly_parquet: "data/silver/hanoi_hourly_silver.parquet"
+  completeness_audit_csv: "data/silver/completeness_audit.csv"
+  diagnosed_silver_parquet: "data/silver/hanoi_diagnosed_silver.parquet"
+  fault_audit_summary_csv: "data/silver/fault_audit_summary.csv"
+  features_gold_parquet: "data/gold/hanoi_features_gold.parquet"
+  track_a_model_joblib: "models/track_a_dragon_calibrator.joblib"
+  track_b_model_joblib: "models/track_b_spatial_estimator.joblib"
+  track_a_predictions_parquet: "data/gold/benchmark_track_a_predictions.parquet"
+  track_b_predictions_parquet: "data/gold/benchmark_track_b_loso_predictions.parquet"
+  calibration_benchmark_report_json: "data/gold/calibration_benchmark_report.json"
+  station_placement_plan_json: "data/gold/station_placement_plan.json"
+  duty_cycle_simulation_json: "data/gold/duty_cycle_simulation.json"
