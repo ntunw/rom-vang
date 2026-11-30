@@ -1,0 +1,49 @@
+{
+  "target_sensor_id": 14581375,
+  "dragon_summary": {
+    "total_valid_hours": 9012,
+    "reduced_duty_hours": 2284,
+    "reduced_duty_pct": 25.34,
+    "humid_condensation_hours": 3925,
+    "humid_laser_hours_saved_pct": 37.82,
+    "overall_laser_hours_saved_pct": 16.47,
+    "mean_duty_ratio": 0.8353,
+    "baseline_lifespan_months": 18.0,
+    "extended_lifespan_months": 21.55,
+    "lifespan_extension_months": 3.55,
+    "high_pm25_hours_count": 1839,
+    "high_pm25_full_duty_pct": 100.0
+  },
+  "cohort_summary": {
+    "total_valid_hours": 48384,
+    "reduced_duty_hours": 16555,
+    "reduced_duty_pct": 34.22,
+    "humid_condensation_hours": 22930,
+    "humid_laser_hours_saved_pct": 46.93,
+    "overall_laser_hours_saved_pct": 22.24,
+    "mean_duty_ratio": 0.7776,
+    "baseline_lifespan_months": 18.0,
+    "extended_lifespan_months": 23.15,
+    "lifespan_extension_months": 5.15,
+    "high_pm25_hours_count": 5021,
+    "high_pm25_full_duty_pct": 100.0
+  },
+  "roi_25_nodes_5_anchors": {
+    "horizon_years": 3,
+    "n_target_nodes": 25,
+    "n_reference_anchors": 5,
+    "n_low_cost_nodes": 20,
+    "all_reference_capex_usd": 3750000.0,
+    "all_reference_opex_3yr_usd": 1125000.0,
+    "all_reference_total_3yr_usd": 4875000.0,
+    "hybrid_capex_usd": 758000.0,
+    "hybrid_opex_3yr_usd": 250200.0,
+    "hybrid_total_3yr_usd": 1008200.0,
+    "reference_cost_per_node_3yr_usd": 195000.0,
+    "hybrid_cost_per_node_3yr_usd": 40328.0,
+    "savings_usd": 3866800.0,
+    "savings_pct": 79.32,
+    "cost_efficiency_multiplier": 4.84,
+    "nodes_deployable_same_budget": 121
+  }
+}

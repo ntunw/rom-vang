@@ -1,0 +1,157 @@
+{
+  "active_reference_sensor_ids": [
+    7772032,
+    7772087,
+    13502151,
+    13502154
+  ],
+  "weights": {
+    "uncertainty_weight": 0.6,
+    "population_weight": 0.4,
+    "min_spacing_km": 3.0
+  },
+  "revival_plan_top5": [
+    {
+      "rank": 1,
+      "candidate_id": 7772004,
+      "name": "Tây Mỗ",
+      "lat": 21.0058,
+      "lon": 105.7485,
+      "nearest_active_km": 4.805,
+      "mean_uncertainty_width": 43.067,
+      "mean_q50_pm25": 26.93,
+      "population_density_score": 0.8,
+      "norm_uncertainty": 1.0,
+      "priority_score": 0.92,
+      "last_utc": "2024-02-07 00:00:00+00:00"
+    },
+    {
+      "rank": 2,
+      "candidate_id": 21632,
+      "name": "Hanoi",
+      "lat": 21.021939,
+      "lon": 105.818806,
+      "nearest_active_km": 2.101,
+      "mean_uncertainty_width": 35.212,
+      "mean_q50_pm25": 33.47,
+      "population_density_score": 1.0,
+      "norm_uncertainty": 0.5225,
+      "priority_score": 0.7135,
+      "last_utc": "2025-04-09 15:00:00+00:00"
+    },
+    {
+      "rank": 3,
+      "candidate_id": 13502150,
+      "name": "556 Nguyễn Văn Cừ",
+      "lat": 21.0491,
+      "lon": 105.8831,
+      "nearest_active_km": 6.496,
+      "mean_uncertainty_width": 37.339,
+      "mean_q50_pm25": 34.71,
+      "population_density_score": 0.78,
+      "norm_uncertainty": 0.6519,
+      "priority_score": 0.7031,
+      "last_utc": "2026-07-15 10:05:00+00:00"
+    },
+    {
+      "rank": 4,
+      "candidate_id": 7771996,
+      "name": "Hàng Đậu",
+      "lat": 21.0399,
+      "lon": 105.8473,
+      "nearest_active_km": 3.569,
+      "mean_uncertainty_width": 34.481,
+      "mean_q50_pm25": 36.74,
+      "population_density_score": 0.95,
+      "norm_uncertainty": 0.4781,
+      "priority_score": 0.6669,
+      "last_utc": "2024-11-26 18:00:00+00:00"
+    },
+    {
+      "rank": 5,
+      "candidate_id": 7771992,
+      "name": "Đầm Trấu",
+      "lat": 21.0119,
+      "lon": 105.8644,
+      "nearest_active_km": 2.461,
+      "mean_uncertainty_width": 32.917,
+      "mean_q50_pm25": 38.68,
+      "population_density_score": 0.95,
+      "norm_uncertainty": 0.3831,
+      "priority_score": 0.6098,
+      "last_utc": "2024-01-30 08:00:00+00:00"
+    }
+  ],
+  "expansion_plan_top5": [
+    {
+      "rank": 1,
+      "candidate_id": "district_14",
+      "name": "Đông Anh",
+      "lat": 21.1375,
+      "lon": 105.8475,
+      "nearest_active_km": 14.468,
+      "mean_uncertainty_width": 46.219,
+      "mean_q50_pm25": 30.24,
+      "population_density_score": 0.5,
+      "norm_uncertainty": 1.0,
+      "priority_score": 0.8,
+      "last_utc": null
+    },
+    {
+      "rank": 2,
+      "candidate_id": "district_9",
+      "name": "Long Biên",
+      "lat": 21.0455,
+      "lon": 105.8935,
+      "nearest_active_km": 6.991,
+      "mean_uncertainty_width": 38.771,
+      "mean_q50_pm25": 33.98,
+      "population_density_score": 0.78,
+      "norm_uncertainty": 0.6013,
+      "priority_score": 0.6728,
+      "last_utc": null
+    },
+    {
+      "rank": 3,
+      "candidate_id": "district_7",
+      "name": "Hoàng Mai",
+      "lat": 20.9745,
+      "lon": 105.8525,
+      "nearest_active_km": 3.59,
+      "mean_uncertainty_width": 32.172,
+      "mean_q50_pm25": 27.46,
+      "population_density_score": 0.85,
+      "norm_uncertainty": 0.248,
+      "priority_score": 0.4888,
+      "last_utc": null
+    },
+    {
+      "rank": 4,
+      "candidate_id": "district_10",
+      "name": "Hà Đông",
+      "lat": 20.9715,
+      "lon": 105.776,
+      "nearest_active_km": 4.014,
+      "mean_uncertainty_width": 31.462,
+      "mean_q50_pm25": 27.5,
+      "population_density_score": 0.82,
+      "norm_uncertainty": 0.21,
+      "priority_score": 0.454,
+      "last_utc": null
+    },
+    {
+      "rank": 5,
+      "candidate_id": "district_11",
+      "name": "Nam Từ Liêm",
+      "lat": 21.0155,
+      "lon": 105.758,
+      "nearest_active_km": 4.051,
+      "mean_uncertainty_width": 30.211,
+      "mean_q50_pm25": 27.13,
+      "population_density_score": 0.8,
+      "norm_uncertainty": 0.1431,
+      "priority_score": 0.4058,
+      "last_utc": null
+    }
+  ]
+}
