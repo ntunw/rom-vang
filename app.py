@@ -1,4 +1,4 @@
-"""Hanoi Air AI — Light Executive SaaS Dashboard."""
+"""Air Sensor Control System — Light Executive SaaS Dashboard."""
 
 import json
 import random
@@ -62,7 +62,7 @@ STATION_TYPE_COMPACT_VI = {
 
 
 st.set_page_config(
-    page_title="Hanoi Air AI — Hệ thống Quan trắc & Hiệu chuẩn Thông minh",
+    page_title="Air Sensor Control System — Hệ thống Quan trắc & Hiệu chuẩn PM2.5 Hà Nội",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -181,8 +181,8 @@ def _render_top_bar(artifacts: dict[str, Any]) -> str:
     col_brand, col_badges = st.columns([2.2, 1.0])
     with col_brand:
         st.markdown(
-            '<div class="exec-topbar-brand">Hanoi Air AI</div>'
-            '<div class="exec-topbar-sub">Giám sát Thực địa · Hiệu chuẩn Conformal Mùa Nồm · Quy hoạch Mạng lưới PM2.5</div>',
+            '<div class="exec-topbar-brand">Air Sensor Control System</div>'
+            '<div class="exec-topbar-sub">Giám sát Thực địa · Hiệu chuẩn Conformal Mùa Nồm · Quy hoạch Mạng lưới PM2.5 Hà Nội</div>',
             unsafe_allow_html=True,
         )
     with col_badges:
